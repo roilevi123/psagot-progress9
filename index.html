@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Psagot Progress | מעקב תואר פסגות בן־גוריון</title>
+  <meta name="description" content="אפליקציית Web סטטית למעקב התקדמות בתואר בתוכנית פסגות באוניברסיטת בן־גוריון, כולל קורסים, ציונים, ממוצעים, נקודות זכות, גיבוי ו-PWA." />
+  <link rel="canonical" href="https://roilevi123.github.io/psagot-progress/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="he_IL" />
+  <meta property="og:title" content="Psagot Progress | מעקב תואר פסגות" />
+  <meta property="og:description" content="מעקב מודרני אחר קורסים, ציונים, ממוצעים והתקדמות בתוכנית פסגות בן־גוריון." />
+  <meta property="og:url" content="https://roilevi123.github.io/psagot-progress/" />
+  <meta property="og:image" content="https://roilevi123.github.io/psagot-progress/og-image.svg" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Psagot Progress | מעקב תואר פסגות" />
+  <meta name="twitter:description" content="אפליקציית Web סטטית למעקב התקדמות תואר, ציונים ונק״ז." />
+  <meta name="twitter:image" content="https://roilevi123.github.io/psagot-progress/og-image.svg" />
+
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="color-scheme" content="light dark" />
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="og-image.svg" />
+  <link rel="apple-touch-icon" href="og-image.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#app">דלג לתוכן</a>
+
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="ambient ambient-three" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="topbar glass" aria-label="ניווט עליון">
+      <div class="brand" aria-label="Psagot Progress">
+        <span class="brand-mark" aria-hidden="true">פ</span>
+        <div>
+          <strong>Psagot Progress</strong>
+          <span>תוכנית פסגות · בן־גוריון</span>
+        </div>
+      </div>
+
+      <div class="top-actions" aria-label="פעולות מערכת">
+        <button id="themeToggle" class="icon-button" type="button" aria-label="החלפת מצב כהה ובהיר" title="מצב כהה / בהיר">
+          <span aria-hidden="true">◐</span>
+        </button>
+        <button id="installButton" class="secondary-button hidden" type="button">התקנה</button>
+      </div>
+    </nav>
+
+    <section class="hero" aria-labelledby="pageTitle">
+      <div class="hero-copy">
+        <p class="eyebrow">מעקב תואר אישי, מקומי ומלא</p>
+        <h1 id="pageTitle">ניהול התקדמות בתואר פסגות</h1>
+        <p class="hero-text">קורסי חובה, בחירה, קורסים כלליים, ציונים, ממוצעים, נק״ז וגיבויים. הכול נשמר אוטומטית בדפדפן ועובד גם בלי שרת.</p>
+      </div>
+
+      <div class="hero-panel glass" aria-label="סטטוס שמירה וגיבוי">
+        <div class="save-pill" id="saveIndicator" role="status" aria-live="polite">
+          <span class="save-dot" aria-hidden="true"></span>
+          <span>כל השינויים נשמרו</span>
+        </div>
+        <div class="file-actions">
+          <button id="exportBackupButton" class="secondary-button" type="button">ייצוא גיבוי</button>
+          <label class="secondary-button import-label" for="importBackupInput">ייבוא גיבוי</label>
+          <input id="importBackupInput" class="visually-hidden" type="file" accept="application/json,.json" />
+          <button id="pdfButton" class="primary-button" type="button">ייצוא סיכום ל-PDF</button>
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <main id="app" class="app-shell" tabindex="-1">
+    <section class="dashboard-grid" aria-label="סיכום התקדמות">
+      <article class="overall-card glass">
+        <div class="ring-wrap" aria-hidden="true">
+          <div id="overallRing" class="progress-ring" style="--ring-value: 0%">
+            <div class="ring-inner">
+              <strong id="overallPercent">0%</strong>
+              <span>הושלם</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="overall-content">
+          <p class="section-kicker">התקדמות כללית</p>
+          <h2 id="overallCredits">0 / 0 נק״ז</h2>
+          <div class="progress" aria-label="התקדמות כללית">
+            <div id="overallProgressBar" class="progress-fill"></div>
+          </div>
+          <p id="overallSubtitle" class="muted">התקדמות מחושבת לפי קורסים שסומנו כהושלמו.</p>
+        </div>
+      </article>
+
+      <aside class="controls-card glass" aria-label="הגדרות וחיפוש">
+        <div class="field-group">
+          <label for="trackSelect">מסלול</label>
+          <select id="trackSelect">
+            <option value="csResearcher">חוקר מדעי המחשב</option>
+            <option value="isResearcher">חוקר מערכות מידע</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="searchInput">חיפוש קורסים</label>
+          <input id="searchInput" type="search" placeholder="שם, מספר קורס, שנה או סמסטר" autocomplete="off" />
+        </div>
+
+        <div class="field-group">
+          <label for="sortSelect">מיון קורסים</label>
+          <select id="sortSelect">
+            <option value="default">לפי סדר הופעה</option>
+            <option value="name">לפי שם</option>
+            <option value="grade">לפי ציון</option>
+            <option value="credits">לפי נק״ז</option>
+          </select>
+        </div>
+      </aside>
+    </section>
+
+    <section id="categoryList" class="category-list" aria-label="קטגוריות קורסים"></section>
+  </main>
+
+  <template id="courseFormTemplate">
+    <form class="course-form glass-subtle" novalidate>
+      <div class="form-header">
+        <h4 id="courseModalTitle" class="form-title">קורס</h4>
+        <button class="ghost-button close-form" type="button" aria-label="סגירת טופס">סגור</button>
+      </div>
+
+      <div class="form-grid">
+        <div class="field-group wide">
+          <label>שם קורס</label>
+          <input name="name" type="text" required placeholder="לדוגמה: מבוא לבינה מלאכותית" />
+        </div>
+
+        <div class="field-group">
+          <label>מספר קורס</label>
+          <input name="number" type="text" placeholder="000-0-0000" inputmode="text" />
+        </div>
+
+        <div class="field-group">
+          <label>נק״ז</label>
+          <input name="credits" type="number" min="0" step="0.5" required placeholder="3.5" inputmode="decimal" />
+        </div>
+
+        <div class="field-group">
+          <label>ציון</label>
+          <input name="grade" type="number" min="0" max="100" step="0.1" placeholder="95" inputmode="decimal" />
+        </div>
+
+        <div class="field-group">
+          <label>קטגוריה</label>
+          <select name="category" required></select>
+        </div>
+
+        <div class="field-group">
+          <label>שנה</label>
+          <select name="year" required></select>
+        </div>
+
+        <div class="field-group">
+          <label>סמסטר</label>
+          <select name="semester" required>
+            <option value="א">א</option>
+            <option value="ב">ב</option>
+            <option value="ג">ג</option>
+          </select>
+        </div>
+
+        <label class="check-row">
+          <input name="completed" type="checkbox" />
+          <span>הושלם</span>
+        </label>
+
+        <label class="check-row">
+          <input name="binary" type="checkbox" />
+          <span>עובר/נכשל</span>
+        </label>
+      </div>
+
+      <div class="form-actions">
+        <button class="primary-button save-course" type="submit">שמור קורס</button>
+        <button class="danger-button delete-course hidden" type="button">מחיקת קורס</button>
+      </div>
+    </form>
+  </template>
+
+  <div id="courseModal" class="course-modal" hidden role="presentation">
+    <div class="modal-backdrop" data-close-modal></div>
+    <section class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="courseModalTitle" tabindex="-1">
+      <div id="courseModalContent"></div>
+    </section>
+  </div>
+
+  <section id="printSummary" class="print-summary" aria-hidden="true"></section>
+
+  <noscript>
+    <div class="noscript">כדי להשתמש באפליקציה צריך להפעיל JavaScript בדפדפן.</div>
+  </noscript>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
